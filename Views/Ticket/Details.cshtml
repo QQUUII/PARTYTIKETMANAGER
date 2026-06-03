@@ -1,0 +1,29 @@
+@model TicketDetailsViewModel
+@{
+    ViewData["Title"] = "Vé khách";
+}
+<div class="row g-4 align-items-start">
+    <div class="col-md-5">
+        <div class="form-panel text-center">
+            <h1>Vé vào tiệc</h1>
+            <img src="@Model.QrImageDataUri" class="img-fluid my-3" alt="QR code" />
+            <div class="input-group">
+                <input class="form-control" value="@Model.GuestLink" readonly />
+                <button class="btn btn-outline-secondary" type="button" onclick="navigator.clipboard.writeText('@Model.GuestLink')">Copy</button>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div class="form-panel">
+            <h2 class="h4">Thông tin vé</h2>
+            <dl class="row">
+                <dt class="col-sm-3">Khách</dt><dd class="col-sm-9">@Model.Ticket.GuestName</dd>
+                <dt class="col-sm-3">SĐT</dt><dd class="col-sm-9">@Model.Ticket.GuestPhone</dd>
+                <dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Ticket.GuestEmail</dd>
+                <dt class="col-sm-3">Bàn</dt><dd class="col-sm-9">@Model.Ticket.Table?.TableNumber</dd>
+                <dt class="col-sm-3">Vị trí</dt><dd class="col-sm-9">@Model.Ticket.Table?.Location</dd>
+                <dt class="col-sm-3">Trạng thái</dt><dd class="col-sm-9">@Model.Ticket.CheckInStatus</dd>
+            </dl>
+        </div>
+    </div>
+</div>

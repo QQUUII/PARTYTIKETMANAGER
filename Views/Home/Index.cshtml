@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+<div class="page-head">
+    <h1>Điều phối bán vé và check-in</h1>
+    <p>Chọn nghiệp vụ trên thanh điều hướng theo quyền tài khoản của bạn.</p>
+</div>
+<div class="row g-3">
+    @if (User.IsInRole("SaleStaff") || User.IsInRole("SalesManager") || User.IsInRole("FBManager") || User.IsInRole("FBStaff") || User.IsInRole("IT"))
+    {
+        <div class="col-md-4">
+            <a class="metric metric-link" asp-controller="Table" asp-action="Index">
+                <span>Bàn</span><strong>Quản lý sức chứa</strong>
+            </a>
+        </div>
+    }
+    @if (User.IsInRole("SaleStaff") || User.IsInRole("SalesManager") || User.IsInRole("IT"))
+    {
+        <div class="col-md-4">
+            <a class="metric metric-link" asp-controller="Ticket" asp-action="Create">
+                <span>Vé</span><strong>QR token riêng</strong>
+            </a>
+        </div>
+    }
+    @if (User.IsInRole("Checker") || User.IsInRole("IT"))
+    {
+        <div class="col-md-4">
+            <a class="metric metric-link" asp-controller="Scan" asp-action="Index">
+                <span>Check-in</span><strong>Quét liên tục</strong>
+            </a>
+        </div>
+    }
+</div>

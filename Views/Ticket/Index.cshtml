@@ -1,0 +1,42 @@
+@model IEnumerable<Ticket>
+@{
+    ViewData["Title"] = "Danh sách vé";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Danh sách vé</h1>
+    <a class="btn btn-primary" asp-action="Create">Bán vé</a>
+</div>
+<div class="table-responsive bg-white border rounded-2">
+    <table class="table align-middle mb-0">
+        <thead><tr><th>Khách</th><th>Liên hệ</th><th>Bàn</th><th>Trạng thái</th><th>Ngày tạo</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.GuestName</td>
+                <td>@item.GuestPhone<br /><span class="text-muted">@item.GuestEmail</span></td>
+                <td>@item.Table?.TableNumber - @item.Table?.Location</td>
+                <td><span class="badge bg-secondary">@item.CheckInStatus</span></td>
+                <td>@item.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                <td>
+                    <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-token="@item.QrCode">QR</a>
+                    @if (item.CheckInStatus != "checked-in")
+                    {
+                        <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@item.Id">Sửa</a>
+                    }
+                    @if (User.IsInRole("SaleStaff") && item.CheckInStatus == "pending")
+                    {
+                        <form asp-action="Cancel" asp-route-id="@item.Id" method="post" class="d-inline">
+                            <button class="btn btn-sm btn-outline-danger" type="submit">Hủy</button>
+                        </form>
+                    }
+                    @if (User.IsInRole("IT") || User.IsInRole("SalesManager"))
+                    {
+                        <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@item.Id">Xóa</a>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

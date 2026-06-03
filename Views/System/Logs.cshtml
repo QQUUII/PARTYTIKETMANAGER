@@ -1,0 +1,19 @@
+@model IEnumerable<SystemLogRowViewModel>
+@{
+    ViewData["Title"] = "Log hệ thống";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Log hệ thống</h1>
+    <a class="btn btn-outline-primary" asp-action="Backup">Backup JSON</a>
+</div>
+<div class="table-responsive bg-white border rounded-2">
+    <table class="table mb-0">
+        <thead><tr><th>Thời gian</th><th>Loại</th><th>Nội dung</th></tr></thead>
+        <tbody>
+        @foreach (var row in Model)
+        {
+            <tr><td>@row.Time.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td><td>@row.Type</td><td>@row.Message</td></tr>
+        }
+        </tbody>
+    </table>
+</div>

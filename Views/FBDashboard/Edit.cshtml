@@ -1,0 +1,25 @@
+@model TableOccupancyViewModel
+@{
+    ViewData["Title"] = "Sửa số người ngồi";
+}
+<h1>Sửa số người ngồi</h1>
+<form method="post" class="form-panel">
+    <input type="hidden" name="tableId" value="@Model.TableId" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <dl class="row">
+        <dt class="col-sm-3">Bàn</dt>
+        <dd class="col-sm-9">@Model.TableNumber</dd>
+        <dt class="col-sm-3">Vị trí</dt>
+        <dd class="col-sm-9">@Model.Location</dd>
+        <dt class="col-sm-3">Sức chứa</dt>
+        <dd class="col-sm-9">@Model.Capacity</dd>
+        <dt class="col-sm-3">Vé đã bán</dt>
+        <dd class="col-sm-9">@Model.SoldTickets</dd>
+    </dl>
+    <div class="mb-3">
+        <label class="form-label" for="actualPeopleCount">Số người đang ngồi</label>
+        <input class="form-control" id="actualPeopleCount" name="actualPeopleCount" type="number" min="0" value="@Model.LatestActualPeopleCount" />
+    </div>
+    <button class="btn btn-primary" type="submit">Lưu thay đổi</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Quay lại</a>
+</form>

@@ -1,0 +1,29 @@
+# Visual Studio
+.vs/
+
+# Build Folders
+bin/
+obj/
+out/
+.nuget/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+*.sln.iml
+
+# ASP.NET Core
+wwwroot/node_modules/
+node_modules/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

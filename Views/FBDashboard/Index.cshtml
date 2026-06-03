@@ -1,0 +1,33 @@
+@model IEnumerable<TableOccupancyViewModel>
+@{
+    ViewData["Title"] = "Quản lý hiện trường";
+}
+<h1>Quản lý hiện trường</h1>
+<div class="table-responsive bg-white border rounded-2">
+    <table class="table align-middle mb-0">
+        <thead><tr><th>Bàn</th><th>Vị trí</th><th>Sức chứa</th><th>Vé đã bán</th><th>Đang ngồi</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td class="fw-semibold">@item.TableNumber</td>
+                <td>@item.Location</td>
+                <td>@item.Capacity</td>
+                <td>@item.SoldTickets</td>
+                <td>@item.LatestActualPeopleCount</td>
+                <td>
+                    @if (User.IsInRole("FBStaff"))
+                    {
+                        <form asp-action="UpdateOccupancy" method="post" class="d-flex gap-2">
+                            <input type="hidden" name="tableId" value="@item.TableId" />
+                            <input class="form-control form-control-sm" type="number" min="0" name="actualPeopleCount" value="@item.LatestActualPeopleCount" />
+                            <button class="btn btn-sm btn-primary" type="submit">Lưu</button>
+                            <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-tableId="@item.TableId">Sửa</a>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

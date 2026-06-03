@@ -1,0 +1,62 @@
+@{
+    ViewData["Title"] = "Quét QR";
+}
+<h1>Quét QR check-in</h1>
+<div class="scanner-panel">
+    <div id="reader"></div>
+    <div id="scanResult" class="alert alert-info mt-3">Đang mở camera...</div>
+    <button id="confirmBtn" class="btn btn-success d-none" type="button">Xác nhận check-in</button>
+</div>
+
+@section Scripts {
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script>
+        const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value;
+    </script>
+    <form id="antiForgeryForm">@Html.AntiForgeryToken()</form>
+    <script>
+        let currentQr = "";
+        const result = document.getElementById("scanResult");
+        const confirmBtn = document.getElementById("confirmBtn");
+        const antiForgery = document.querySelector('#antiForgeryForm input[name="__RequestVerificationToken"]').value;
+
+        async function postForm(url, qrCode) {
+            const body = new URLSearchParams();
+            body.append("qrCode", qrCode);
+            body.append("__RequestVerificationToken", antiForgery);
+            const response = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body
+            });
+            return response.json();
+        }
+
+        async function onScanSuccess(decodedText) {
+            if (decodedText === currentQr) return;
+            currentQr = decodedText;
+            const data = await postForm("@Url.Action("CheckTicket", "Scan")", decodedText);
+            if (!data.success) {
+                result.className = "alert alert-danger mt-3";
+                result.textContent = data.message;
+                confirmBtn.classList.add("d-none");
+                return;
+            }
+
+            result.className = data.status === "pending" ? "alert alert-success mt-3" : "alert alert-warning mt-3";
+            result.innerHTML = `<strong>${data.guestName}</strong><br>Bàn: ${data.tableNumber || ""}<br>Vị trí: ${data.location || ""}<br>Trạng thái: ${data.status}`;
+            confirmBtn.classList.toggle("d-none", data.status !== "pending");
+        }
+
+        confirmBtn.addEventListener("click", async () => {
+            const data = await postForm("@Url.Action("ConfirmCheckIn", "Scan")", currentQr);
+            result.className = data.success ? "alert alert-success mt-3" : "alert alert-danger mt-3";
+            result.textContent = data.message;
+            confirmBtn.classList.add("d-none");
+            currentQr = "";
+        });
+
+        const scanner = new Html5QrcodeScanner("reader", { fps: 10, qrbox: { width: 250, height: 250 } }, false);
+        scanner.render(onScanSuccess, () => {});
+    </script>
+}

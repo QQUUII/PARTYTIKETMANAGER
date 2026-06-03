@@ -1,0 +1,47 @@
+@model Ticket
+@{
+    ViewData["Title"] = "Xóa vé";
+}
+<div class="card border-danger">
+    <div class="card-header bg-danger text-white">
+        <h5 class="mb-0">Xóa vé tiệc</h5>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-warning" role="alert">
+            <strong>Cảnh báo:</strong> Bạn sắp xóa vé của khách. Hành động này không thể hoàn tác!
+        </div>
+        <table class="table table-sm">
+            <tr>
+                <th>Khách hàng:</th>
+                <td>@Model.GuestName</td>
+            </tr>
+            <tr>
+                <th>Liên hệ:</th>
+                <td>@Model.GuestPhone<br /><span class="text-muted">@Model.GuestEmail</span></td>
+            </tr>
+            <tr>
+                <th>Bàn:</th>
+                <td>@Model.Table?.TableNumber - @Model.Table?.Location</td>
+            </tr>
+            <tr>
+                <th>Trạng thái:</th>
+                <td><span class="badge bg-secondary">@Model.CheckInStatus</span></td>
+            </tr>
+            <tr>
+                <th>Ngày tạo:</th>
+                <td>@Model.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+            </tr>
+            <tr>
+                <th>Ghi chú:</th>
+                <td>@(string.IsNullOrWhiteSpace(Model.Note) ? "Không có" : Model.Note)</td>
+            </tr>
+        </table>
+        <div class="mt-4">
+            <form asp-action="Delete" method="post" class="d-inline">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+            </form>
+            <a href="@Url.Action("Index")" class="btn btn-secondary">Hủy</a>
+        </div>
+    </div>
+</div>

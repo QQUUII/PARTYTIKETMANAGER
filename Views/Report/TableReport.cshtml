@@ -1,0 +1,16 @@
+@model IEnumerable<TableReportRowViewModel>
+@{
+    ViewData["Title"] = "Báo cáo bàn";
+}
+<h1>Báo cáo bàn</h1>
+<div class="table-responsive bg-white border rounded-2">
+    <table class="table mb-0">
+        <thead><tr><th>Bàn</th><th>Vị trí</th><th>Sức chứa</th><th>Vé bán</th><th>Check-in</th><th>Đang ngồi</th></tr></thead>
+        <tbody>
+        @foreach (var row in Model)
+        {
+            <tr><td>@row.TableNumber</td><td>@row.Location</td><td>@row.Capacity</td><td>@row.Sold</td><td>@row.CheckedIn</td><td>@row.Actual</td></tr>
+        }
+        </tbody>
+    </table>
+</div>
